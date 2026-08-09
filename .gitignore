@@ -1,0 +1,11 @@
+*.swp
+.idea
+.terraform*
+.opentofu*
+terraform.tfstate
+*.tfplan
+*.lock.hcl
+#*.tfvars
+/es
+/.vs
+builds/

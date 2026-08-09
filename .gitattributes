@@ -1,0 +1,12 @@
+# We don't want the below files merged into other environment branches.
+# For any other files we do not want merged just add another "merge=ours"
+# line.
+# Format is:
+# FILENAME merge=ours
+# Ref:
+# https://pablorsk.medium.com/be-a-git-ninja-the-gitattributes-file-e58c07c9e915
+# https://medium.com/@porteneuve/how-to-make-git-preserve-specific-files-while-merging-18c92343826b
+variables.tf merge=ours
+variables-alerts.tf merge=ours
+terraform.tfvars merge=ours
+backend.tf merge=ours

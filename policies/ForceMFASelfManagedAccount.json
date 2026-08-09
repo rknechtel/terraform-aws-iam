@@ -1,0 +1,195 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowViewAccountInfo",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetAccountSummary",
+                "iam:GetAccountPasswordPolicy",
+                "iam:GetServiceLastAccessedDetails"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "AllowViewUsersList",
+            "Effect": "Allow",
+            "Action": [
+                "iam:ListUsers",
+                "iam:GetUser"
+            ],
+            "Resource": "arn:aws:iam::*:user/"
+        },
+        {
+            "Sid": "AllowViewUsersGroups",
+            "Effect": "Allow",
+            "Action": [
+                "iam:ListGroups",
+                "iam:ListGroupPolicies",
+                "iam:ListAttachedGroupPolicies"
+            ],
+            "Resource": "arn:aws:iam::*:group/*"
+        },
+        {
+            "Sid": "AllowSeeOwnAccount",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetUser",
+                "iam:GetLoginProfile",
+                "iam:ListUserPolicies",
+                "iam:ListAttachedUserPolicies",
+                "iam:ListGroupsForUser",
+                "iam:ListUserTags"
+            ],
+            "Resource": "arn:aws:iam::*:user/${aws:username}"
+        },
+        {
+            "Sid": "AllowSeeOwnPolicies",
+            "Effect": "Allow",
+            "Action": [
+                "iam:ListPolicies",
+                "iam:GetPolicyVersion"
+            ],
+            "Resource": "arn:aws:iam::*:*"
+        },
+        {
+            "Sid": "AllowAccessAnalyzer",
+            "Effect": "Allow",
+            "Action": [
+                "access-analyzer:ListPolicyGenerations"
+            ],
+            "Resource": [
+                "arn:aws:access-analyzer:*:*:*"
+            ]
+        },
+        {
+            "Sid": "AllowManageOwnPasswords",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetUser",
+                "iam:ChangePassword",
+                "iam:GetLoginProfile"
+            ],
+            "Resource": [
+                "arn:aws:iam::*:user/${aws:username}"
+            ]
+        },
+        {
+            "Sid": "AllowManageOwnAccessKeys",
+            "Effect": "Allow",
+            "Action": [
+                "iam:CreateAccessKey",
+                "iam:DeleteAccessKey",
+                "iam:GetAccessKeyLastUsed",
+                "iam:GetUser",
+                "iam:ListAccessKeys",
+                "iam:UpdateAccessKey",
+                "iam:TagUser"
+            ],
+            "Resource": [
+                "arn:aws:iam::*:user/${aws:username}"
+            ]
+        },
+        {
+            "Sid": "AllowManageOwnSigningCertificates",
+            "Effect": "Allow",
+            "Action": [
+                "iam:UploadSigningCertificate",
+                "iam:UpdateSigningCertificate",
+                "iam:ListSigningCertificates",
+                "iam:DeleteSigningCertificate"
+            ],
+            "Resource": [
+                "arn:aws:iam::*:user/${aws:username}"
+            ]
+        },
+        {
+            "Sid": "AllowManageOwnSSHPublicKeys",
+            "Effect": "Allow",
+            "Action": [
+                "iam:UploadSSHPublicKey",
+                "iam:UpdateSSHPublicKey",
+                "iam:ListSSHPublicKeys",
+                "iam:GetSSHPublicKey",
+                "iam:DeleteSSHPublicKey"
+            ],
+            "Resource": [
+                "arn:aws:iam::*:user/${aws:username}"
+            ]
+        },
+        {
+            "Sid": "AllowManageOwnGitCredentials",
+            "Effect": "Allow",
+            "Action": [
+                "iam:UpdateServiceSpecificCredential",
+                "iam:ResetServiceSpecificCredential",
+                "iam:ListServiceSpecificCredentials",
+                "iam:DeleteServiceSpecificCredential",
+                "iam:CreateServiceSpecificCredential"
+            ],
+            "Resource": [
+                "arn:aws:iam::*:user/${aws:username}"
+            ]
+        },
+        {
+            "Sid": "AllowUsersToListMFADevicesandUsersForConsole",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetAccountPasswordPolicy",
+                "iam:ListMFADevices",
+                "iam:ListVirtualMFADevices",
+                "iam:ListUsers"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "AllowManageOwnVirtualMFADevice",
+            "Effect": "Allow",
+            "Action": [
+                "iam:DeleteVirtualMFADevice",
+                "iam:CreateVirtualMFADevice"
+            ],
+            "Resource": [
+                "arn:aws:iam::*:mfa/*"
+            ]
+        },
+        {
+            "Sid": "AllowManageOwnUserMFA",
+            "Effect": "Allow",
+            "Action": [
+                "iam:DeactivateMFADevice",
+                "iam:EnableMFADevice",
+                "iam:GetUser",
+                "iam:ListMFADevices",
+                "iam:DeleteVirtualMFADevice",
+                "iam:CreateVirtualMFADevice",
+                "iam:ResyncMFADevice"
+            ],
+            "Resource": [
+                "arn:aws:iam::*:user/${aws:username}"
+            ]
+        },
+        {
+            "Condition": {
+                "BoolIfExists": {
+                    "aws:MultiFactorAuthPresent": [
+                        "false"
+                    ]
+                }
+            },
+            "Sid": "DenyAllExceptListedIfNoMFA",
+            "Effect": "Deny",
+            "NotAction": [
+                "sts:GetSessionToken",
+                "iam:ResyncMFADevice",
+                "iam:ListVirtualMFADevices",
+                "iam:ListMFADevices",
+                "iam:GetUser",
+                "iam:EnableMFADevice",
+                "iam:CreateVirtualMFADevice",
+                "iam:ChangePassword"
+            ],
+            "Resource": "*"
+        }
+    ]
+}

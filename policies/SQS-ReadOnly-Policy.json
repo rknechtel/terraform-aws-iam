@@ -1,0 +1,36 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowAllUsersToSQSQueues",
+            "Effect": "Allow",
+            "Action": [
+                "sqs:ListQueues",
+                "sqs:GetQueueUrl",
+                "sqs:ListDeadLetterSourceQueues",
+                "sqs:ListMessageMoveTasks",
+                "sqs:ReceiveMessage",
+                "sqs:GetQueueAttributes",
+                "sqs:ListQueueTags"
+            ],
+            "Resource": "*"
+        },
+        {
+          "Sid": "DenyAllUsersToOperationsSQSQueues",
+          "Effect": "Deny",
+          "Action": [
+                "sqs:GetQueueUrl",
+                "sqs:ListDeadLetterSourceQueues",
+                "sqs:ListMessageMoveTasks",
+                "sqs:ReceiveMessage",
+                "sqs:GetQueueAttributes",
+                "sqs:ListQueueTags"
+		  ],
+          "Resource": [
+		    "arn:aws:sqs:*:121345678910:DBQ*",
+			"arn:aws:sqs:*:121345678910:RunSSMCMDQ*",
+			"arn:aws:sqs:*:121345678910:SecretsManagerQ*"
+		  ]
+        }
+    ]
+}
